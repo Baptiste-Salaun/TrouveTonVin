@@ -1,4 +1,3 @@
-import { useState } from "react"
 import type { Question } from "../datas/Questions"
 
 /*
@@ -6,27 +5,28 @@ La QuestionBox affiche un texte de question et les différentes possibilités de
 */
 
 type PropQuestionBox = {
-    question : Question
+  question: Question
+  selected: string[]
+  onToggle: (option: string) => void
 }
 
-export default function QuestionBox({question} : PropQuestionBox) {
+export default function QuestionBox({question,selected,onToggle} : PropQuestionBox) {
+    const inputType = question.multipleOptionSelection ? "checkbox" : "radio"
+    
     return(
         <div>
-            <label>{question.questionText}</label>
+            <p>{question.questionText}</p>
             {question.options.map(o => (
-                <ChoiceButton key={o} texte={o} />
+            <label key={o.id}>
+            <input
+              type={inputType}
+              name={`question-${question.questionNumber}`}
+              checked={selected.includes(o.id)}
+              onChange={() => onToggle(o.id)}
+            />
+            {o.emoji} {o.text}
+            </label>
             ))}
         </div>
-    )
-}
-
-type PropsChoiceButton = {texte : string}
-
-function ChoiceButton({texte} : PropsChoiceButton) {
-    const [isChecked,setIsChecked] = useState(false)
-    return(
-        <>
-        <input type="checkbox" checked={isChecked} onClick={() => setIsChecked(!isChecked)}/><label>{texte}</label>
-        </>
     )
 }
