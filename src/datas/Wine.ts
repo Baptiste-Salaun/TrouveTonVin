@@ -1,3 +1,20 @@
+import gascogneImg from "../assets/WineImage/Gascogne.avif"
+import pouillyFumeImg from "../assets/WineImage/Pouilly-Fumé.avif"
+import chablisImg from "../assets/WineImage/Chablis.avif"
+import sauvignonImg from "../assets/WineImage/Sauvignon.avif"
+import vicomteImg from "../assets/WineImage/Vicomté.avif"
+import grandChavinImg from "../assets/WineImage/Grand Chavin Chardonnay.avif"
+import grandChavinRoseImg from "../assets/WineImage/Grand Chavin Chardonnay Rosé.avif"
+import pomereuilImg from "../assets/WineImage/Marquis de Pomereuil.avif"
+import proseccoImg from "../assets/WineImage/Proseco.png"
+import treillesImg from "../assets/WineImage/Domaine des Treilles.avif"
+import vibratoImg from "../assets/WineImage/Vibrato.png"
+import valadeImg from "../assets/WineImage/Valade.avif"
+import cedreImg from "../assets/WineImage/Le Cèdre.avif"
+import cigalesImg from "../assets/WineImage/Cigales Maïonnette.avif"
+import plongeusesImg from "../assets/WineImage/Plongeuses.avif"
+import pasDuCerfImg from "../assets/WineImage/Pas du Cerf.avif"
+
 export type Wine = {
     name : string;
     image ?: string | null;
@@ -8,7 +25,9 @@ export type Wine = {
     fromageAdapté ?: Fromage[]
     pétillant : boolean;
     description ?: string;
-    linkProduct : string
+    linkProduct : string;
+    bestForProduit ?: Products[];
+    glassShape ?: GlassShape
 }
 
 export type CategoryAMangerAvec = 
@@ -55,11 +74,21 @@ export type Fromage =
  "Mimolette" | 
  "Gouda"
 
+type Products = {
+    image : string | null;
+    link : string
+}
 
-export const PRODUCTLIST : Wine[] = [
+type GlassShape = {
+    name : string;
+    image : string | null
+}
+
+
+export const WINELIST : Wine[] = [
     {
         name : "Côtes de Gascogne",
-        image : null,
+        image : gascogneImg,
         type : "Blanc",
         price : 6.90,
         taste : ["Frais", "Fruité"],
@@ -70,7 +99,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "Pouilly-Fumé",
-        image : null,
+        image : pouillyFumeImg,
         type : "Blanc",
         price : 17.99,
         taste : ["Frais", "Agrumes", "Sec"],
@@ -81,7 +110,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "Chablis",
-        image : null,
+        image : chablisImg,
         type : "Blanc",
         price : 14.99,
         taste : ["Sec","Frais","Minéral","Agrumes"],
@@ -92,7 +121,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name:"Sauvignon",
-        image: null,
+        image : sauvignonImg,
         type: "Blanc",
         price: 8.99,
         taste: ["Sec","Frais","Agrumes",],
@@ -103,7 +132,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "IGP Pays d'Oc Chardonnay bio, La Vicomté",
-        image : null,
+        image : vicomteImg,
         type : "Blanc",
         price : 8.30,
         taste : ["Fruité"],
@@ -114,7 +143,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "Le Grand Chavin Chardonnay (sans alcool)",
-        image : null,
+        image : grandChavinImg,
         type : "Blanc",
         price : 12.90,
         taste : ["Frais","Fruité","Léger"],
@@ -136,7 +165,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "Le Grand Chavin Rosé (sans alcool)",
-        image : null,
+        image : grandChavinRoseImg,
         type : "Rosé",
         price : 12.90,
         taste : ["Fruité","Frais"],
@@ -147,7 +176,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "Champagne brut, Marquis de Pomereuil",
-        image : null,
+        image : pomereuilImg,
         type : "Blanc",
         price : 20.99,
         taste : ["Frais","Sec","Agrumes"],
@@ -158,7 +187,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "Prosecco Bosco Del Conte",
-        image : null,
+        image : proseccoImg,
         type : "Blanc",
         price : 7.99,
         taste : ["Fruité","Léger"],
@@ -169,7 +198,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "Côtes du Rhône Bio Domaine des Treilles",
-        image : null,
+        image : treillesImg,
         type : "Rouge",
         price : 7.99,
         taste : ["Corsé","Boisé"],
@@ -180,7 +209,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "Crozes Hermitage Vibrato R.Duvernay",
-        image : null,
+        image : vibratoImg,
         type : "Rouge",
         price : 12.99,
         taste : ["Fruité","Épicé"],
@@ -192,7 +221,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "AOP Bordeaux Supérieur, Château Valade",
-        image : null,
+        image : valadeImg,
         type : "Rouge",
         price : 8.99,
         taste : ["Fruité","Corsé"],
@@ -204,7 +233,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "AOP Saint Emilion Jean Faure - Le Cèdre",
-        image : null,
+        image : cedreImg,
         type : "Rouge",
         price : 14.90,
         taste : ["Fruité","Frais"],
@@ -216,7 +245,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "IGP Méditerranée Son Des Cigales Maïonnette",
-        image : null,
+        image : cigalesImg,
         type : "Rosé",
         price : 6.90,
         taste : ["Frais","Agrumes"],
@@ -226,7 +255,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "AOP Coteaux d'Aix, Les Plongeuses",
-        image : null,
+        image : plongeusesImg,
         type : "Rosé",
         price : 7.99,
         taste : ["Sec","Fruité","Agrumes","Léger"],
@@ -236,7 +265,7 @@ export const PRODUCTLIST : Wine[] = [
     },
     {
         name : "AOP Côtes de Provence, Château Pas du Cerf",
-        image : null,
+        image : pasDuCerfImg,
         type : "Rosé",
         price : 8.99,
         taste : ["Fruité","Minéral"],
@@ -245,4 +274,11 @@ export const PRODUCTLIST : Wine[] = [
         linkProduct : "https://www.picard.fr/produits/aop-cote-provence-bio-000000000000085782.html"
     },
     
+]
+
+export const PRODUCTLIST : Products[] = [
+    {
+        image : null,
+        link : ""
+    }
 ]

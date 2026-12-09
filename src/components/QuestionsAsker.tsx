@@ -1,10 +1,18 @@
 import { useState } from "react"
 import { QUESTIONS, type Question } from "../datas/Questions"
+import { scoreWines } from "../logic/scoreWines"
 import QuestionBox from "./QuestionBox"
+import WineCard from "./WineCard"
+import Button from "./Button"
+
 
 export type Answers = Record<number, string[]>
 
-export function QuestionAsker() {
+type QuestionAskerProps = {
+  onBack: () => void
+}
+
+export function QuestionAsker({ onBack }: QuestionAskerProps) {
   const [questionNbr, setQuestionNbr] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
   const isFinished = questionNbr >= QUESTIONS.length
@@ -26,7 +34,22 @@ export function QuestionAsker() {
   }
 
   if (isFinished) {
-    return <pre>{JSON.stringify(answers, null, 2)}</pre>
+    const results = scoreWines(answers)
+    return (
+      <main className="flex flex-col items-center gap-5 p-5">
+        <div className="w-full max-w-[516px]">
+          <Button onClick={onBack}>← Accueil</Button>
+        </div>
+        {results.map(r => (
+          <WineCard
+            key={r.wine.name}
+            wine={r.wine}
+            matchedDishes={r.matchedDishes}
+            matchedTastes={r.matchedTastes}
+          />
+        ))}
+      </main>
+    )
   }
 
   // À partir d'ici, on est sûr que la question existe
@@ -35,15 +58,16 @@ export function QuestionAsker() {
   const canGoNext = currentQuestion.canSelectNothing || selected.length > 0
 
   return (
-    <div>
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-2.5 px-5">
       <QuestionBox
+        variant="label"
         question={currentQuestion}
         selected={selected}
         onToggle={optionId => toggleOption(currentQuestion, optionId)}
       />
-      <button disabled={!canGoNext} onClick={() => setQuestionNbr(questionNbr + 1)}>
-        Question suivante
-      </button>
-    </div>
+      <Button disabled={!canGoNext} onClick={() => setQuestionNbr(questionNbr + 1)}>
+        Suivant →
+      </Button>
+    </main>
   )
 }
